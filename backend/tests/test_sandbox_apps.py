@@ -47,6 +47,12 @@ def test_buecherfreunde_mit_umlaut_im_namen_darf(tmp_path):
     assert c.get("/api/v1/sandbox/sprachen").status_code == 200
 
 
+def test_klartext_darf(tmp_path):
+    # Klartext (KLAR-14) führt Codeblöcke über die Sandbox aus; der App-Zugang heißt in der Kellerwolke "Klartext"
+    c = client(tmp_path, Konto(id="1", name="probe", app="Klartext"))
+    assert c.get("/api/v1/sandbox/sprachen").status_code == 200
+
+
 def test_andere_apps_und_menschen_nicht_und_code_begrenzt(tmp_path):
     fremd = client(tmp_path, Konto(id="1", name="probe", app="fremde-app"))
     assert fremd.post("/api/v1/sandbox/aufzeichnen", json={"code": "print(1)", "sprache": "python"}).status_code == 403
