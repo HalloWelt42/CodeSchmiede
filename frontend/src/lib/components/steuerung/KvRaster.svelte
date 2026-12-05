@@ -107,7 +107,7 @@
     </div>
   {/if}
   <div class="leiste">
-    <button class="werkzeug" class:aktiv={art === 'ziehen'} onclick={() => (art = 'ziehen')}><i class="fa-solid fa-vector-square" aria-hidden="true"></i>Block ziehen</button>
+    <button class="werkzeug" class:aktiv={art === 'ziehen'} onclick={() => (art = 'ziehen')}><i class="fa-solid fa-object-group" aria-hidden="true"></i>Block ziehen</button>
     <button class="werkzeug" class:aktiv={art === 'loeschen'} onclick={() => (art = 'loeschen')}><i class="fa-solid fa-eraser" aria-hidden="true"></i>Block löschen</button>
     <button class="werkzeug" class:aktiv={art === 'text'} onclick={() => (art = 'text')}><i class="fa-solid fa-font" aria-hidden="true"></i>Formel als Text</button>
   </div>

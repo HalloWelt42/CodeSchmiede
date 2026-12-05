@@ -32,7 +32,7 @@
     {#if liste}
       <div class="kennzahlen">
         {#each RAENGE as r (r.id)}
-          <div class="kennzahl"><span class="num {r.id}">{liste.eintraege.filter((e) => e.rang === r.id).length}</span><small>{r.titel}</small></div>
+          <div class="kennzahl"><span class="medaille {r.id}"></span><span class="num {r.id}">{liste.eintraege.filter((e) => e.rang === r.id).length}</span><small>{r.titel}</small></div>
         {/each}
         <div class="kennzahl"><span class="num offen">{liste.gesamt - liste.erreicht}</span><small>offen</small></div>
       </div>
@@ -46,7 +46,7 @@
         <div class="gruppe">{g.titel}</div>
         <div class="kachel-raster">
           {#each eintraege as e (e.id)}
-            <div class="erfolg-kachel" class:gesperrt={!e.erreicht}>
+            <div class="erfolg-kachel {medaille(e.rang)}" class:gesperrt={!e.erreicht}>
               <span class="gross-medaille {medaille(e.rang)}"><i class="fa-solid {e.icon}" aria-hidden="true"></i></span>
               <div>
                 <b>{e.titel}</b>

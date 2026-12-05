@@ -20,6 +20,8 @@
 [data-sprache='javascript'] { --s-a: var(--js-a); --s-b: var(--js-b); --s-c: var(--js-c); }
 [data-sprache='css'] { --s-a: var(--css-a); --s-b: var(--css-b); --s-c: var(--css-c); }
 [data-sprache='digital'] { --s-a: var(--dig-a); --s-b: var(--dig-b); --s-c: var(--dig-c); }
+/* Zeichen auf getönten Sprachflächen: Sprachfarbe zur Schriftfarbe hin gezogen, damit es in Hell und Dunkel absticht (HELF-351) */
+[data-sprache] { --s-zeichen: color-mix(in srgb, var(--s-a) 55%, var(--fg)); }
 
 /* Alles Weitere gilt nur in Kursflächen (Kursübersicht, Einführung, Kurztest, Merkblatt, auch am Telefon), damit
    allgemeine Namen wie .code, .erklaerung oder .regel keine anderen Ansichten verändern. :where() hält die
@@ -58,7 +60,8 @@
   .kapitel { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; gap: var(--sp-3); align-items: center; min-height: 62px; padding: 6px var(--sp-3) 6px 6px; border: 1px solid var(--border); background: var(--bg-card-2); margin-bottom: 4px; cursor: pointer; }
   .kapitel:hover { border-color: var(--border-strong); }
   .kapitel.gewaehlt { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--bg-card-2)); }
-  .kapitel.zu { opacity: .55; }
+  /* gesperrt bleibt lesbar (HELF-351): leiser über die Farben statt halbdurchsichtig */
+  .kapitel.zu { opacity: .8; } .kapitel.zu b { color: var(--fg-dim); }
   .kapitel-text { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
   .kapitel-text b { font-weight: 600; font-size: var(--fs-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .kapitel-text b .nr { font-family: var(--num); color: var(--fg-dim); margin-right: 6px; }
@@ -69,13 +72,13 @@
   .kapitel-marke.uebersprungen { color: var(--gold); } .kapitel-marke.zu { color: var(--fg-mute); }
   
   /* Kleines Kartenbild: Platz für die Zeichnung (bis zur Stilprobe Symbol in der Farbfamilie) */
-  .mini-karte { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 6px; background: linear-gradient(150deg, color-mix(in srgb, var(--s-a) 30%, var(--bg)), color-mix(in srgb, var(--s-b) 22%, var(--bg))); color: var(--s-c); font-size: 22px; position: relative; overflow: hidden; }
+  .mini-karte { width: 54px; height: 54px; display: grid; place-items: center; border-radius: 6px; background: linear-gradient(150deg, color-mix(in srgb, var(--s-a) 34%, var(--bg)), color-mix(in srgb, var(--s-b) 30%, var(--bg))); border: 1px solid color-mix(in srgb, var(--s-a) 45%, var(--border)); color: var(--s-zeichen); font-size: 22px; position: relative; overflow: hidden; }
   .mini-karte.leer { background: var(--bg); border: 1px dashed var(--border-strong); color: var(--fg-mute); font-size: 16px; }
   
   /* Kapitel im Detail */
   .detail-kopf { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--sp-3); align-items: center; }
   .kapitel-bild { width: 112px; aspect-ratio: 1; border-radius: 8px; background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--s-c) 30%, var(--bg)), var(--bg) 75%); border: 1px solid var(--border); }
-  .kapitel-bild > i { font-size: 40px; color: var(--s-a); }
+  .kapitel-bild > i { font-size: 40px; color: var(--s-zeichen); }
   .detail-kopf h2 { margin: 0; font-size: var(--fs-xl); line-height: 1.2; }
   .detail-kopf p { margin: 4px 0 0; color: var(--fg-dim); font-family: var(--quick); }
   .lernziele { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: var(--fs-sm); }
@@ -85,7 +88,7 @@
   .schritt-liste .schritt { padding: 0 var(--sp-2); border: 1px solid transparent; }
   .schritt-liste .schritt.jetzt { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
   .schritt-liste .schritt .art { font-size: 11px; color: var(--fg-mute); text-transform: uppercase; letter-spacing: .04em; margin-left: var(--sp-2); white-space: nowrap; }
-  .schritt-liste .schritt.zu { opacity: .5; }
+  .schritt-liste .schritt.zu { opacity: .75; }
   .detail-aktionen { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
   
   /* ----- Einführung ----- */
@@ -99,7 +102,7 @@
   .gliederung button.fertig i { color: var(--green); }
   .gliederung button.jetzt { border-color: var(--accent); color: var(--fg); background: color-mix(in srgb, var(--accent) 9%, transparent); }
   .gliederung button.jetzt i { color: var(--accent); }
-  .gliederung button.zu { opacity: .5; }
+  .gliederung button.zu { opacity: .75; }
   .lesen { font-family: var(--quick); font-size: var(--fs-lesen); line-height: 1.6; }
   .lesen-innen { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--sp-3); container-type: inline-size; }
   .lesen h2 { font-family: var(--sans); font-size: calc(26px * var(--schrift-zoom, 1)); line-height: 1.2; margin: 0; }

@@ -95,7 +95,7 @@
       {/if}
     </span>
   </div>
-  <div class="heat">
+  <div class="heat" style:--spalten={Math.ceil(zellen.length / 7)} style:--zelle-max={wochen ? '1fr' : '18px'}>
     {#each zellen as z, i (i)}
       {#if z}
         <span class="s{stufe(z.submissions)}" title="{z.datum}: {z.submissions} Submissions, {z.bestanden} bestanden"></span>
@@ -118,20 +118,22 @@
     height: 20px;
     padding: 0 6px;
   }
+  /* Kästchen wachsen mit der Breite des Blocks (HELF-350), am Rechner von 8 bis 18 Pixel, mit wenigen Wochen (Telefon) über die ganze Breite; reicht der Platz nicht, bleiben
+     rechtsbündig die jüngsten Wochen sichtbar */
   .heat {
     display: grid;
     grid-auto-flow: column;
-    grid-template-rows: repeat(7, 10px);
-    grid-auto-columns: 10px;
-    gap: 2px;
+    grid-template-rows: repeat(7, auto);
+    grid-template-columns: repeat(var(--spalten), minmax(8px, var(--zelle-max)));
+    gap: 3px;
     justify-content: end;
     overflow: hidden;
   }
   .heat span {
-    width: 10px;
-    height: 10px;
+    aspect-ratio: 1;
     background: var(--bg);
     border: 1px solid var(--border);
+    border-radius: var(--radius-klein);
   }
   .heat span.leer {
     background: transparent;

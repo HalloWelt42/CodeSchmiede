@@ -54,6 +54,9 @@
   />
 {:else}
   <Seite titel="Willkommen zurück" lead={lead()}>
+    <!-- Aktivität zuerst (HELF-350) -->
+    <StreakHeatmap wochen={12} />
+
     {#if spielStore.stand}
       {@const stand = spielStore.stand}
       <div class="karte abstand">
@@ -87,7 +90,6 @@
       {/each}
     </div>
 
-    <StreakHeatmap wochen={12} />
   </Seite>
 {/if}
 

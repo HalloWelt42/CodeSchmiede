@@ -13,15 +13,17 @@
   --sp-5: 24px; --sp-6: 32px;
 
   /* Schriftstufen; --schrift-zoom (ZoomStore) vergrößert nur die Schrift, das Layout fließt mit */
-  --fs-xs: calc(12px * var(--schrift-zoom, 1));
-  --fs-sm: calc(13px * var(--schrift-zoom, 1));
+  /* kleinste Stufen näher an den Fließtext (HELF-351): 13 und 14 statt 12 und 13 */
+  --fs-xs: calc(13px * var(--schrift-zoom, 1));
+  --fs-sm: calc(14px * var(--schrift-zoom, 1));
   --fs-md: calc(15px * var(--schrift-zoom, 1));
   --fs-lg: calc(18px * var(--schrift-zoom, 1));
   --fs-xl: calc(22px * var(--schrift-zoom, 1));
   --fs-xxl: calc(28px * var(--schrift-zoom, 1));
 
-  /* Container eckig, Knöpfe und Felder leicht gerundet */
-  --radius-sm: 3px;
+  /* Container eckig; Knöpfe, Felder, Chips, Balken und Kästchen leicht gerundet (HELF-350) */
+  --radius-sm: 5px;
+  --radius-klein: 3px;
   --kopf-h: 46px;
   --fuss-h: 26px;
   --zeile-h: 34px;
@@ -47,8 +49,8 @@
   --border:    #3a4049;
   --border-strong: #4a525d;
   --fg:        #e7ecf1;
-  --fg-dim:    #8a93a0;
-  --fg-mute:   #6a737e;
+  --fg-dim:    #a3acb8;   /* Zweittext ab 5,8:1 auf allen Flächen (HELF-351) */
+  --fg-mute:   #939da9;   /* Dritttext ab 4,5:1 */
   --accent:        #2dd4bf;
   --accent-strong: #5eead4;
   --auf-akzent:    #0b1f1c;
@@ -58,6 +60,8 @@
   --shadow-lg: 0 10px 30px rgba(0,0,0,0.5);
   --karo-a: #20242b;
   --karo-b: #1c2026;
+  --rand-weich: color-mix(in srgb, var(--border) 70%, var(--bg-card));
+  --flaeche-licht: linear-gradient(180deg, color-mix(in srgb, var(--bg-card-2) 94%, #fff), var(--bg-card));
 }
 
 /* ========== Hell ========== */
@@ -69,8 +73,8 @@
   --border:    #d0d7de;
   --border-strong: #afb8c1;
   --fg:        #1f2328;
-  --fg-dim:    #59636e;
-  --fg-mute:   #7c858f;
+  --fg-dim:    #4b545e;   /* Zweittext ab 6,5:1 (HELF-351) */
+  --fg-mute:   #5f6872;   /* Dritttext ab 4,8:1 */
   --accent:        #0f766e;
   --accent-strong: #0d5e57;
   --auf-akzent:    #ffffff;
@@ -80,13 +84,15 @@
   --shadow-lg: 0 8px 24px rgba(31,35,40,0.12);
   --karo-a: #e9ebee;
   --karo-b: #f3f4f6;
+  --rand-weich: var(--border);
+  --flaeche-licht: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--bg-card-2) 40%, #fff));
 }
 
 /* ========== Telefon ==========
    Eigene, größere Stufen (GeraetStore setzt data-geraet). Eingabefelder
    ab 17px, sonst zoomt iOS beim Tippen. */
 :root[data-geraet='telefon'] {
-  --fs-xs: calc(13px * var(--schrift-zoom, 1));
+  --fs-xs: calc(14px * var(--schrift-zoom, 1));
   --fs-sm: calc(15px * var(--schrift-zoom, 1));
   --fs-md: calc(17px * var(--schrift-zoom, 1));
   --fs-lg: calc(20px * var(--schrift-zoom, 1));
@@ -260,6 +266,7 @@ a.knopf { text-decoration: none; }
 .kennzahl .num { font-size: var(--fs-lg); color: var(--accent); }
 .kennzahl small { font-size: var(--fs-xs); color: var(--fg-dim); text-transform: uppercase; letter-spacing: .05em; }
 .kennzahl .warn { color: var(--orange); }
+.kennzahl .medaille { align-self: center; width: 14px; height: 14px; }
 
 /* ========== Filter ========== */
 .filter { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--sp-2); }
@@ -310,25 +317,32 @@ a.knopf { text-decoration: none; }
 .leer-zeile { padding: var(--sp-5) var(--sp-4); color: var(--fg-dim); text-align: center; }
 
 /* ========== Karten und Blöcke ========== */
-.karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
-.karte { border: 1px solid var(--border); background: var(--bg-card-2); padding: var(--sp-3); display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left; color: var(--fg); font-size: var(--fs-md); }
+/* aufgelockert (HELF-350): mehr Luft zwischen und in den Kästen, Kästen einer Reihe gleich hoch, Fläche mit leichtem
+   Licht von oben, Titel in normaler Schreibung statt gesperrter Großbuchstaben; die Kästen selbst bleiben eckig */
+.karten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-4); align-items: stretch; }
+.karte { border: 1px solid var(--rand-weich); background: var(--flaeche-licht); padding: var(--sp-4); display: flex; flex-direction: column; gap: 4px; min-width: 0; text-align: left; color: var(--fg); font-size: var(--fs-md); }
 button.karte { cursor: pointer; border-radius: 0; }
 button.karte:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-card-2); }
-.karte .k-titel { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-dim); display: flex; gap: var(--sp-2); align-items: center; }
+.karte .k-titel { font-size: var(--fs-sm); font-weight: 600; color: var(--fg); display: flex; gap: var(--sp-2); align-items: center; }
 .karte .k-titel i { color: var(--accent); }
 .karte .k-wert { font-size: var(--fs-xl); font-weight: 600; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .karte .k-unter { font-size: var(--fs-sm); color: var(--fg-dim); }
-.karte .k-cta { margin-top: 4px; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .05em; color: var(--accent); }
-.block { border: 1px solid var(--border); background: var(--bg-card-2); padding: var(--sp-3); margin-top: var(--sp-2); min-width: 0; }
-.block-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--fg-dim); margin-bottom: var(--sp-2); }
-.balken { height: 6px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
-.balken span { display: block; height: 100%; background: var(--accent); }
+.karte .k-cta { margin-top: auto; padding-top: var(--sp-2); font-size: var(--fs-sm); color: var(--accent); }
+.block { border: 1px solid var(--rand-weich); background: var(--flaeche-licht); padding: var(--sp-4); margin-top: var(--sp-4); min-width: 0; }
+.block-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sp-2); font-size: var(--fs-sm); color: var(--fg-dim); margin-bottom: var(--sp-3); }
+.block-kopf > :first-child { font-weight: 600; color: var(--fg); }
+.balken { height: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-klein); overflow: hidden; }
+.balken span { display: block; height: 100%; background: var(--accent); border-radius: var(--radius-klein); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 var(--sp-2); border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-dim); white-space: nowrap; }
 .chip.gruen { color: var(--green); border-color: var(--green); }
 .chip.orange { color: var(--orange); border-color: var(--orange); }
 .chip.akz { color: var(--accent); border-color: var(--accent); }
-.zwei { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--sp-2); }
+.zwei { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--sp-4); margin-top: var(--sp-4); align-items: stretch; }
+.zwei > .block { margin-top: 0; }
+/* Aktivität steht oben auf der Startseite: kein Abstand davor, dafür danach */
+.block:first-child { margin-top: 0; }
+.block + .karten, .block + .karte { margin-top: var(--sp-4); }
 .gruppe { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--fg-mute); margin: var(--sp-3) 0 var(--sp-1); display: flex; align-items: center; gap: var(--sp-2); }
 .gruppe:first-child { margin-top: 0; }
 .hinweis-box { display: flex; gap: var(--sp-2); align-items: center; padding: 6px var(--sp-3); border: 1px solid var(--orange); color: var(--orange); font-size: var(--fs-sm); background: color-mix(in srgb, var(--orange) 8%, transparent); }
@@ -387,6 +401,13 @@ button.karte:hover:not(:disabled) { border-color: var(--accent); background: var
 
 /* ----- Spielmechanik: Stufe, Serie, Tagesauftrag, Meisterschaft, Sterne, Belohnung ----- */
 :root { --gold: #e3b341; --silber: #a8b3bf; --bronze: #c98a5a; }
+/* Medaillen aus Metall (HELF-351): Licht oben links, Kante dunkler, ein Ring als Prägung; gleich in Hell und Dunkel */
+:root {
+  --metall-gold: radial-gradient(circle at 34% 28%, #fff6cf, #f0c24e 38%, #c58f14 72%, #7a5208);
+  --metall-silber: radial-gradient(circle at 34% 28%, #ffffff, #d5dce4 38%, #98a4b1 72%, #56616d);
+  --metall-bronze: radial-gradient(circle at 34% 28%, #ffe3c8, #dc9a63 38%, #a8612f 72%, #5e3112);
+  --praegung: inset 0 0 0 2px rgb(255 255 255 / .35), inset 0 0 0 4px rgb(0 0 0 / .12), inset 0 -3px 6px rgb(0 0 0 / .25), 0 2px 6px rgb(0 0 0 / .3);
+}
 :root[data-theme='hell'] { --gold: #9a6a00; --silber: #6b7785; --bronze: #9a5b2c; }
 /* Kopf: Stufe und Serie als schmale Anzeigen */
 .kopf-stand { display: inline-flex; align-items: center; gap: var(--sp-2); height: var(--knopf-h); padding: 0 var(--sp-3) 0 4px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: var(--fs-sm); color: var(--fg-dim); white-space: nowrap; }
@@ -420,7 +441,8 @@ button.karte:hover:not(:disabled) { border-color: var(--accent); background: var
 /* Meisterschaft je Bereich */
 .meister { display: grid; grid-template-columns: 22px calc(92px * var(--schrift-zoom, 1)) minmax(0, 1fr) calc(72px * var(--schrift-zoom, 1)); gap: 6px var(--sp-2); align-items: center; font-size: var(--fs-sm); }
 .medaille { width: 20px; height: 20px; flex: none; overflow: hidden; border-radius: 50%; display: grid; place-items: center; font-size: 10px; color: var(--bg); background: var(--fg-mute); }
-.medaille.gold { background: var(--gold); } .medaille.silber { background: var(--silber); } .medaille.bronze { background: var(--bronze); }
+.medaille.gold { background: var(--metall-gold); } .medaille.silber { background: var(--metall-silber); } .medaille.bronze { background: var(--metall-bronze); }
+.medaille:is(.gold, .silber, .bronze) { color: rgb(0 0 0 / .62); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35), 0 1px 2px rgb(0 0 0 / .3); }
 .medaille.keine { background: transparent; border: 1px dashed var(--border-strong); color: var(--fg-mute); }
 .meister .num { text-align: right; font-weight: 500; color: var(--fg-dim); }
 /* Erfolge mit Stufen */
@@ -431,22 +453,28 @@ button.karte:hover:not(:disabled) { border-color: var(--accent); background: var
 .erfolg .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .erfolg .dim { margin-left: auto; font-size: var(--fs-xs); }
 .erfolg .medaille { margin-right: 2px; }
-.erfolg-kachel { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: var(--sp-2) var(--sp-3); border: 1px solid var(--border); background: var(--bg-card-2); min-width: 0; }
-.erfolg-kachel.gesperrt { opacity: .55; }
-.erfolg-kachel .gross-medaille { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 17px; color: var(--bg); background: var(--fg-mute); }
-.gross-medaille.gold { background: var(--gold); } .gross-medaille.silber { background: var(--silber); } .gross-medaille.bronze { background: var(--bronze); }
-.erfolg-kachel b { display: block; font-weight: 600; }
-.erfolg-kachel small { display: block; color: var(--fg-dim); font-size: var(--fs-xs); }
-.erfolg-kachel .balken { margin-top: 4px; }
-.kachel-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-2); }
+/* Erfolgskacheln (HELF-351): erreichte mit geprägter Medaille und einem Hauch der Metallfarbe, offene ohne
+   Durchsichtigkeit, nur leiser in Farbe und mit gestricheltem Platz für die Medaille */
+.erfolg-kachel { --metallton: transparent; display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--rand-weich); background: linear-gradient(135deg, color-mix(in srgb, var(--metallton) 14%, var(--bg-card-2)), var(--bg-card) 70%); min-width: 0; }
+.erfolg-kachel.gold { --metallton: var(--gold); } .erfolg-kachel.silber { --metallton: var(--silber); } .erfolg-kachel.bronze { --metallton: var(--bronze); }
+.erfolg-kachel .gross-medaille { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; color: var(--fg-mute); background: var(--bg); border: 2px dashed var(--border-strong); }
+.gross-medaille:is(.gold, .silber, .bronze) { border: 0; color: rgb(0 0 0 / .6); box-shadow: var(--praegung); }
+.gross-medaille.gold { background: var(--metall-gold); } .gross-medaille.silber { background: var(--metall-silber); } .gross-medaille.bronze { background: var(--metall-bronze); }
+.erfolg-kachel b { display: block; font-weight: 600; font-size: var(--fs-md); line-height: 1.25; }
+.erfolg-kachel small { display: block; color: var(--fg-dim); font-size: var(--fs-sm); margin-top: 2px; }
+.erfolg-kachel.gesperrt b { color: var(--fg-dim); }
+.erfolg-kachel .balken { margin-top: var(--sp-2); }
+.kachel-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--sp-3); }
 /* Belohnungsmoment nach dem Bestehen */
-.belohnung { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--bg-card)); padding: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-3); }
+/* Belohnungsmoment (HELF-351): Licht in der App-Farbe von links, große Punktzahl, neue Erfolge als geprägte Abzeichen */
+.belohnung { border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border)); background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 16%, var(--bg-card)), var(--bg-card) 65%); padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-3); }
 .belohnung-kopf { display: flex; align-items: baseline; gap: var(--sp-3); }
-.belohnung-kopf .plus { font-family: var(--num); font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1; }
+.belohnung-kopf .plus { font-family: var(--num); font-size: calc(36px * var(--schrift-zoom, 1)); font-weight: 700; color: var(--accent); line-height: 1; }
 .belohnung-kopf .grund { color: var(--fg-dim); font-size: var(--fs-sm); }
 .belohnung .zeile { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
 .belohnung .zeile i { width: 16px; text-align: center; color: var(--accent); }
-.belohnung .zeile .medaille { width: 16px; height: 16px; font-size: 8px; }
+.belohnung .zeile .medaille { width: 26px; height: 26px; font-size: 12px; }
+.belohnung .neu-erfolg { align-self: flex-start; padding: 4px var(--sp-3) 4px 4px; border-radius: 999px; background: color-mix(in srgb, var(--gold) 12%, var(--bg-card-2)); border: 1px solid color-mix(in srgb, var(--gold) 35%, var(--border)); font-weight: 600; }
 /* Symbol in der Medaille in deren Farbe, nicht in der Farbe der Zeile */
 .erfolg .medaille i, .belohnung .zeile .medaille i { width: auto; color: inherit; }
 .belohnung .balken span { transition: width .9s ease-out; }

@@ -57,6 +57,9 @@
       {/if}
     {/snippet}
 
+    <!-- Aktivität zuerst (HELF-350) -->
+    <StreakHeatmap />
+
     {#if spielStore.stand}
       {@const stand = spielStore.stand}
       <div class="karten">
@@ -94,7 +97,6 @@
       </div>
     {/if}
 
-    <StreakHeatmap />
   </Seite>
 {/if}
 

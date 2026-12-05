@@ -62,7 +62,7 @@
     <div class="zeile"><i class="fa-solid {t.icon}" aria-hidden="true"></i>{t.text}</div>
   {/each}
   {#each b.neue_erfolge as e (e.id)}
-    <div class="zeile">
+    <div class="zeile neu-erfolg">
       <span class="medaille {medaille(e.rang)}"><i class="fa-solid {e.icon}" aria-hidden="true"></i></span>
       Erfolg: {e.titel}{#if e.rang}, {RANG_NAME[e.rang]}{/if}
     </div>

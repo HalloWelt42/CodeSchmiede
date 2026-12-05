@@ -137,7 +137,7 @@ def katalog(k: Kennzahlen) -> list[ErfolgDefinition]:
     ]
     if k.css_aufgaben:
         eintraege.append(ErfolgDefinition(
-            "pixelgenau", "technik", "fa-vector-square", k.css_deckungsgleich,
+            "pixelgenau", "technik", "fa-ruler-combined", k.css_deckungsgleich,
             bis_hoechstens((1, 10, 25), k.css_aufgaben),
             ("Pixelgenau",),
             lambda n: f"{anzahl(n, 'ein CSS-Bild', 'CSS-Bilder')} mit voller Deckung",
