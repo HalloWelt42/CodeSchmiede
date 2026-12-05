@@ -369,8 +369,11 @@ button.karte:hover:not(:disabled) { border-color: var(--accent); background: var
 .t-eintrag b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-eintrag .unter { display: flex; gap: var(--sp-2); align-items: center; font-size: var(--fs-xs); color: var(--fg-dim); margin-top: 3px; flex-wrap: wrap; }
 .t-eintrag > i:last-child { color: var(--fg-mute); font-size: 13px; }
-.t-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
-.t-chips .chip { height: 32px; cursor: pointer; }
+/* eine Zeile (HELF-352): normal geschrieben und knapp gesetzt; was nicht passt, wird seitlich gewischt, ohne Rollbalken */
+.t-chips { display: flex; flex-wrap: nowrap; gap: 6px; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  padding-inline-end: 28px; mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }   /* Auslauf rechts zeigt: es geht weiter; der Rand lässt den letzten Chip ganz sichtbar werden */
+.t-chips::-webkit-scrollbar { display: none; }
+.t-chips .chip { flex: none; height: 32px; cursor: pointer; text-transform: none; letter-spacing: 0; font-size: var(--fs-sm); }
 .t-chips .chip.akz { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .segment { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; flex: none; }
 .segment button { height: 40px; border: 0; border-radius: 0; background: transparent; color: var(--fg-dim); font-size: var(--fs-sm); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 0; }
