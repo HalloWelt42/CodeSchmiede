@@ -19,7 +19,7 @@
 <div class="telefon" data-rahmen="app">
   <header class="t-kopf" data-rahmen="kopf">
     <div class="marke">
-      <i class="fa-solid fa-hammer" aria-hidden="true"></i>
+      <img class="zeichen" src="/symbol-frei.svg" alt="" />
       Codeschmiede
     </div>
     <div class="rechts">
@@ -65,7 +65,7 @@
     font-size: var(--fs-lg);
     font-weight: 600;
   }
-  .marke i { color: var(--accent); }
+  .zeichen { height: 1.5em; width: auto; flex: none; }
   .rechts {
     display: flex;
     gap: var(--sp-2);

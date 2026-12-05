@@ -18,7 +18,7 @@
     <i class="fa-solid {layout.navBreit ? 'fa-angles-left' : 'fa-angles-right'}" aria-hidden="true"></i>
   </button>
   <div class="marke">
-    <i class="fa-solid fa-hammer" aria-hidden="true"></i>
+    <img class="zeichen" src="/symbol-frei.svg" alt="" />
     Codeschmiede
   </div>
   <div class="rechts">
@@ -67,7 +67,7 @@
     font-weight: 600;
     letter-spacing: 0.02em;
   }
-  .marke i { color: var(--accent); }
+  .zeichen { height: 1.5em; width: auto; flex: none; }
   .zoom { display: flex; align-items: center; gap: var(--sp-1); }
   .prozent {
     min-width: 4.5em;

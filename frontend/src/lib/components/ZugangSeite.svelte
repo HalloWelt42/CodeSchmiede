@@ -65,7 +65,7 @@
 
 <div class="rahmen" data-rahmen={geraet.telefon ? 'app' : undefined}>
   <header class={geraet.telefon ? 't-kopf' : 'topbar'} data-rahmen={geraet.telefon ? 'kopf' : undefined}>
-    <div class="marke"><i class="fa-solid fa-hammer" aria-hidden="true"></i>Codeschmiede</div>
+    <div class="marke"><img class="zeichen" src="/symbol-frei.svg" alt="" />Codeschmiede</div>
     <button class="ikon rechts" onclick={() => theme.toggle()} aria-label="Theme wechseln">
       <i class="fa-solid {theme.modus === 'dark' ? 'fa-sun' : 'fa-moon'}" aria-hidden="true"></i>
     </button>
@@ -158,6 +158,6 @@
     font-size: var(--fs-lg);
     font-weight: 600;
   }
-  .marke i { color: var(--accent); }
+  .zeichen { height: 1.5em; width: auto; flex: none; }
   .rechts { margin-left: auto; }
 </style>
