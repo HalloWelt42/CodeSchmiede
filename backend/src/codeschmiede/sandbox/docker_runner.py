@@ -111,15 +111,26 @@ class DockerRunner:
 
     @property
     def speicher_cgroup(self) -> bool:
-        """Ob der Docker-Daemon Speichergrenzen per cgroup durchsetzt (einmal gefragt). Ohne sie verwirft er --memory
-        mit einer Warnung, die sonst in jeder Fehlerausgabe stünde; dann bleibt die Datengrenze je Prozess."""
+        """Ob der Docker-Daemon Speichergrenzen per cgroup durchsetzt. Ohne sie verwirft er --memory mit einer Warnung,
+        die sonst in jeder Ausgabe stünde; dann bleibt die Datengrenze je Prozess (`--ulimit data`), die immer gilt.
+
+        Gemerkt wird nur eine Antwort von Docker. Antwortet er nicht (etwa gleich nach dem Neustart des Rechners, wenn
+        der Daemon noch hochfährt), gilt für diesen Lauf die Datengrenze allein, und der nächste Lauf fragt neu. Früher
+        galt "unbekannt" bis zum nächsten Neustart als "geht", und jede Ausgabe trug die Warnung von Docker (HELF-501)."""
         if self._speicher_cgroup is None:
             try:
                 antwort = subprocess.run([self.docker, "info", "--format", "{{.MemoryLimit}}"],
                                          capture_output=True, text=True, timeout=15, check=False)
-                self._speicher_cgroup = antwort.stdout.strip() == "true"
             except (OSError, subprocess.TimeoutExpired):
-                self._speicher_cgroup = True   # unbekannt: wie bisher übergeben, Docker meldet es selbst
+                logger.warning("Docker antwortet nicht auf die Frage nach Speichergrenzen; dieser Lauf hat nur die "
+                               "Datengrenze je Prozess, der nächste fragt neu")
+                return False
+            wert = antwort.stdout.strip()
+            if antwort.returncode != 0 or wert not in ("true", "false"):
+                logger.warning("Docker meldet nicht, ob er Speichergrenzen durchsetzt (%s); der nächste Lauf fragt neu",
+                               (antwort.stderr or wert).strip()[:200])
+                return False
+            self._speicher_cgroup = wert == "true"
             if not self._speicher_cgroup:
                 logger.warning("Docker setzt keine Speichergrenzen durch (Speicher-cgroup aus); es gilt nur die "
                                "Datengrenze je Prozess")
