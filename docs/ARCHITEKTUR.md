@@ -87,6 +87,13 @@ des Debuggers; PHP in einer Fassung über Xdebug und DBGp, `aufzeichnung/aufzeic
 ausführen: Ausgabe, Hinweise, Fehler mit Zeile) und `funktionen/php` (je Fassung die eingebauten Funktionen, für den
 Editor). Je App höchstens ein Lauf zugleich.
 
+Neben den Programmiersprachen führt `ausfuehren` auch Befehle im Terminal aus (`sprache: "bash"`, ohne Aufzeichnung).
+Das Abbild `sandbox-bilder/bash.Dockerfile` baut auf demselben Python auf, mit pip, venv und den üblichen Befehlen
+(git, tree, file, zip und andere). Jeder Lauf startet einen frischen Container und beginnt damit bei null in einem
+leeren `/tmp` (96 MB statt 16 MB, genug für eine virtuelle Umgebung); was eine Aufgabe braucht, legt sie selbst an.
+Das Skript wird erst ganz gelesen und dann ausgeführt, damit Befehle wie `python3` nicht den Rest als Eingabe lesen.
+Meldungen tragen ihre Zeile wie im Terminal (`bash: line 2: ...`). Ohne Netz scheitert pip sofort mit seiner Meldung.
+
 ### Neue PHP-Fassung
 
 Die Fassung in `sandbox/laufzeiten.py:PHP_FASSUNGEN` eintragen, dazu in `XDEBUG` die passende Fassung von Xdebug,

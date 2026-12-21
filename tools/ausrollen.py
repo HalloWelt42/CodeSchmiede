@@ -66,7 +66,7 @@ def sandbox_schluessel(z: a.Ziel) -> None:
 def bilder(z: a.Ziel) -> None:
     a._schritt("Sandbox-Abbilder bauen")
     a._ssh(z, f"cd {shlex.quote(z.wurzel)} && docker compose -f {shlex.quote(z.compose)} --profile bilder build --quiet "
-              "bild-python bild-javascript")
+              "bild-python bild-javascript bild-bash")
     for fassung in PHP_FASSUNGEN:
         a._ssh(z, f"cd {shlex.quote(z.wurzel)} && docker build --quiet --build-arg PHP_FASSUNG={shlex.quote(fassung)} "
                   f"--build-arg XDEBUG={shlex.quote(xdebug(fassung))} "

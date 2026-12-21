@@ -141,4 +141,20 @@ def test_laufzeiten_mit_ihren_abbildern_und_befehlen():
     from codeschmiede.sandbox.laufzeiten import bilder
     r = DockerRunner(bilder())
     assert r.bilder["php-5.6"].image == "codeschmiede-sandbox:php-5.6" and r.bilder["php-5.6"].befehl[0] == "php"
-    assert r.bilder["python"].befehl == ("python", "-") and len(r.sprachen) == 2 + len(PHP_FASSUNGEN)
+    assert r.bilder["python"].befehl == ("python", "-") and len(r.sprachen) == 3 + len(PHP_FASSUNGEN)
+    assert r.bilder["bash"].image == "codeschmiede-sandbox:bash" and r.bilder["bash"].befehl[0] == "bash"
+    assert r.bilder["bash"].tmpfs_mb > r.bilder["python"].tmpfs_mb          # Platz für Dateien und eine venv
+
+
+def test_terminal_ausfuehren_ohne_aufzeichnung(tmp_path):
+    runner = PhpRunner(stdout="vorher\nnachher\n", stderr="bash: line 2: nichtda: command not found")
+    c = php_client(tmp_path, runner)
+    angebot = {a["sprache"]: a for a in c.get("/api/v1/sandbox/sprachen").json()}
+    assert not angebot["bash"]["aufzeichnen"] and not angebot["bash"]["fassungen"]
+    weiter = c.post("/api/v1/sandbox/ausfuehren", json={"code": "echo vorher\nnichtda\necho nachher", "sprache": "bash"}).json()
+    assert runner.laufzeiten[-1] == "bash"
+    assert (weiter["fehler"], weiter["hinweise"]) == (None, "bash: line 2: nichtda: command not found")   # lief weiter
+    runner.exit_code = 127
+    ende = c.post("/api/v1/sandbox/ausfuehren", json={"code": "echo vorher\nnichtda", "sprache": "bash"}).json()
+    assert ende["fehlerzeile"] == 2 and ende["fehler"] == "bash: line 2: nichtda: command not found"
+    assert c.post("/api/v1/sandbox/aufzeichnen", json={"code": "ls", "sprache": "bash"}).status_code == 422

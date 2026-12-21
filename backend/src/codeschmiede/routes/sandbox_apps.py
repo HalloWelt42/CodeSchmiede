@@ -36,7 +36,7 @@ class SandboxAnfrage(BaseModel):
 
 class AusfuehrenAnfrage(BaseModel):
     code: str = Field(min_length=1, max_length=HOECHSTENS_ZEICHEN)
-    sprache: Literal["python", "javascript", "php"]
+    sprache: Literal["python", "javascript", "php", "bash"]     # bash: Befehle im Terminal, ohne Aufzeichnung
     fassung: str = Field("", max_length=10, description="PHP-Fassung, etwa 8.3; leer: die neueste")
 
 

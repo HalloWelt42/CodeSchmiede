@@ -15,11 +15,11 @@ from .result import RunLimits
 from .runner import Runner, SandboxFehler
 
 #: wie der Code in Meldungen heißt (wie die Datei im Editor)
-DATEINAMEN = {"php": "beispiel.php", "python": "beispiel.py", "javascript": "beispiel.js"}
+DATEINAMEN = {"php": "beispiel.php", "python": "beispiel.py", "javascript": "beispiel.js", "bash": "beispiel.sh"}
 #: so nennt PHP Code, der über stdin kam ("Standard input code", PHP 5.6 schlicht "-": "in - on line 2")
 PHP_EINGABE = re.compile(r"Standard input code|(?<=\bin )-(?= on line)")
-#: Zeile in einer Meldung: "on line 3" oder "beispiel.php:3" (Stapel)
-ZEILE = re.compile(r"on line (\d+)|\.php:(\d+)")
+#: Zeile in einer Meldung: "on line 3", "beispiel.php:3" (Stapel) oder im Terminal "bash: line 3:"
+ZEILE = re.compile(r"on line (\d+)|\.php:(\d+)|^bash: line (\d+):", re.MULTILINE)
 
 FUNKTIONEN_CODE = "<?php echo json_encode(get_defined_functions()['internal']);"
 
@@ -48,7 +48,7 @@ def ausfuehren(runner: Runner, code: str, sprache: str, fassung: str, limits: Ru
         fehler = meldungen or f"Abgebrochen mit Code {ergebnis.exit_code}"
     zeile = ZEILE.search(meldungen) if gescheitert else None
     return Ausfuehrung(art=sprache, ausgabe=ergebnis.stdout, hinweise="" if gescheitert else meldungen, fehler=fehler,
-                       fehlerzeile=int(zeile.group(1) or zeile.group(2)) if zeile else None, gekuerzt=ergebnis.gekuerzt,
+                       fehlerzeile=int(next(g for g in zeile.groups() if g)) if zeile else None, gekuerzt=ergebnis.gekuerzt,
                        zeitueberschreitung=ergebnis.timeout, laufzeit_ms=ergebnis.laufzeit_ms)
 
 

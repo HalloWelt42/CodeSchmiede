@@ -13,8 +13,8 @@ PHP_FASSUNGEN: tuple[str, ...] = ("8.5", "8.4", "8.3", "8.2", "8.1", "8.0", "7.4
 XDEBUG: dict[str, str] = {"7.4": "3.1.6", "5.6": "2.5.5"}
 XDEBUG_VORGABE = "3.5.3"
 
-#: Sprachen mit genau einem Abbild (ohne Wahl der Fassung)
-EINE_FASSUNG: tuple[str, ...] = ("python", "javascript")
+#: Sprachen mit genau einem Abbild (ohne Wahl der Fassung); bash ist das Terminal mit Python, pip und venv
+EINE_FASSUNG: tuple[str, ...] = ("python", "javascript", "bash")
 
 #: Sprachen, deren Lauf der Debugger aufzeichnen kann (die übrigen nur ausführen)
 MIT_AUFZEICHNUNG: tuple[str, ...] = ("python", "javascript", "php")

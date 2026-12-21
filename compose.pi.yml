@@ -86,3 +86,10 @@ services:
       context: sandbox-bilder
       dockerfile: javascript.Dockerfile
     image: codeschmiede-sandbox:javascript
+
+  bild-bash:
+    profiles: [bilder]
+    build:
+      context: sandbox-bilder
+      dockerfile: bash.Dockerfile
+    image: codeschmiede-sandbox:bash

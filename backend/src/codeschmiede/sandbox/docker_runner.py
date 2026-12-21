@@ -39,7 +39,15 @@ SPRACHBEFEHLE: dict[str, tuple[str, ...]] = {
     "python": ("python", "-"),
     "javascript": ("node", "-"),
     "php": ("php", "-d", "display_errors=stderr", "-d", "html_errors=0", "-d", "log_errors=0"),
+    # Terminal: erst das ganze Skript lesen, dann ausführen. So liest kein Befehl darin (python3, cat) den Rest des
+    # Skripts als seine Eingabe; Meldungen heißen wie im Terminal "bash: line 2: ...".
+    "bash": ("bash", "-c", 'exec bash -c "$(cat)" bash'),
 }
+
+# Größe des beschreibbaren /tmp je Sprache. Im Terminal legen Aufgaben Dateien und eine virtuelle Umgebung an (python3
+# -m venv mit pip braucht rund 20 MB); die übrigen Sprachen kommen mit wenig aus.
+TMPFS_MB: dict[str, int] = {"bash": 96}
+TMPFS_VORGABE_MB = 16
 
 # Datengrenze je Prozess (RLIMIT_DATA): wirkt auch ohne Speicher-cgroup (Raspberry Pi OS startet mit
 # cgroup_disable=memory, dann verwirft Docker --memory). Node reserviert beim Start rund 400 MB beschreibbaren
@@ -61,6 +69,7 @@ class Sprachbild:
     image: str
     befehl: tuple[str, ...]
     mindest_daten_mb: int = 0
+    tmpfs_mb: int = TMPFS_VORGABE_MB
 
 
 class _BegrenzterLeser(threading.Thread):
@@ -98,7 +107,8 @@ class DockerRunner:
     ):
         self.bilder = {
             name: Sprachbild(image=image, befehl=SPRACHBEFEHLE[grundsprache(name)],
-                             mindest_daten_mb=MINDEST_DATEN_MB.get(grundsprache(name), 0))
+                             mindest_daten_mb=MINDEST_DATEN_MB.get(grundsprache(name), 0),
+                             tmpfs_mb=TMPFS_MB.get(grundsprache(name), TMPFS_VORGABE_MB))
             for name, image in bilder.items()
             if grundsprache(name) in SPRACHBEFEHLE
         }
@@ -214,7 +224,7 @@ class DockerRunner:
             "--name", name,
             "--network=none",
             "--read-only",
-            "--tmpfs", "/tmp:rw,nosuid,nodev,size=16m,mode=1777",
+            "--tmpfs", f"/tmp:rw,nosuid,nodev,size={bild.tmpfs_mb}m,mode=1777",
             "--cap-drop=ALL",
             "--security-opt=no-new-privileges",
             "--user", NOBODY,
