@@ -35,13 +35,13 @@ wheels = [
 
 [[package]]
 name = "appkern"
-version = "0.73.9"
-source = { url = "https://github.com/HalloWelt42/appkern/archive/7900326ee4cb808746de8a40ea7e5e17f0359c51.tar.gz" }
+version = "0.87.5"
+source = { url = "https://github.com/HalloWelt42/appkern/archive/44341f9a988de6e94c69590e2aeac706945f6660.tar.gz" }
 dependencies = [
     { name = "httpx" },
     { name = "pydantic" },
 ]
-sdist = { hash = "sha256:070ec5c29e1fe97ccf91085b80d3fc7fa3627a7fa45e9bb9c2d3dea52b3a7f28" }
+sdist = { hash = "sha256:686528ceb041e1de9a9e0704eada6d64bc75586586e5483e2b73e5df5e5acdab" }
 
 [package.optional-dependencies]
 web = [
@@ -50,24 +50,31 @@ web = [
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", marker = "extra == 'posten'", specifier = ">=0.110" },
     { name = "fastapi", marker = "extra == 'test'", specifier = ">=0.110" },
     { name = "fastapi", marker = "extra == 'tondienst'", specifier = ">=0.110" },
     { name = "fastapi", marker = "extra == 'web'", specifier = ">=0.110" },
     { name = "http-ece", marker = "extra == 'push'", specifier = ">=1.2" },
     { name = "http-ece", marker = "extra == 'test'", specifier = ">=1.2" },
     { name = "httpx", specifier = ">=0.27" },
+    { name = "httpx", marker = "extra == 'posten'", specifier = ">=0.27" },
     { name = "numpy", marker = "extra == 'test'", specifier = ">=1.26" },
     { name = "numpy", marker = "extra == 'ton'", specifier = ">=1.26" },
     { name = "numpy", marker = "extra == 'tondienst'", specifier = ">=1.26" },
     { name = "py-vapid", marker = "extra == 'push'", specifier = ">=1.9" },
     { name = "py-vapid", marker = "extra == 'test'", specifier = ">=1.9" },
     { name = "pydantic", specifier = ">=2.11" },
+    { name = "pydantic-settings", marker = "extra == 'posten'", specifier = ">=2.3" },
+    { name = "pydantic-settings", marker = "extra == 'test'", specifier = ">=2.3" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=8" },
     { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.24" },
+    { name = "python-multipart", marker = "extra == 'posten'", specifier = ">=0.0.9" },
     { name = "python-multipart", marker = "extra == 'test'", specifier = ">=0.0.9" },
     { name = "python-multipart", marker = "extra == 'tondienst'", specifier = ">=0.0.9" },
+    { name = "uvicorn", marker = "extra == 'posten'", specifier = ">=0.30" },
+    { name = "uvicorn", marker = "extra == 'test'", specifier = ">=0.30" },
 ]
-provides-extras = ["web", "push", "ton", "tondienst", "test"]
+provides-extras = ["web", "push", "ton", "tondienst", "posten", "test"]
 
 [[package]]
 name = "certifi"
@@ -113,7 +120,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "appkern", extras = ["web"], url = "https://github.com/HalloWelt42/appkern/archive/7900326ee4cb808746de8a40ea7e5e17f0359c51.tar.gz" },
+    { name = "appkern", extras = ["web"], url = "https://github.com/HalloWelt42/appkern/archive/44341f9a988de6e94c69590e2aeac706945f6660.tar.gz" },
     { name = "fastapi", specifier = ">=0.162.0" },
     { name = "httpx2", specifier = ">=2.16.0" },
     { name = "pydantic", specifier = ">=2.14.1" },

@@ -113,6 +113,35 @@ def test_besitzer_darf_rein(client, zugangs_settings):
     assert client.get("/api/aufgaben", headers=kopf).status_code == 401
 
 
+def test_start_ohne_kellerwolke_weist_apps_nicht_dauerhaft_ab(zugangs_settings):
+    """Nach einem Neustart des Rechners kommt die Codeschmiede oft vor der Kellerwolke hoch und kennt ihren Besitzer
+    nicht. Sobald die Kellerwolke antwortet, holt sie ihn mit der ersten Anfrage einer App nach (NETZ-48); vorher bekam
+    jede App 401, bis ein Mensch die Codeschmiede öffnete oder neu startete."""
+    wolke, weg = schein_kellerwolke(), False
+
+    def antwort(anfrage: httpx.Request) -> httpx.Response:
+        if weg:
+            return httpx.Response(502)
+        if anfrage.headers.get("authorization") == "Bearer kw_app_buecher_probe":
+            return httpx.Response(200, json={"app": "BücherFreunde", "konto": "marcel", "rechte": []})
+        return wolke.handler(anfrage)
+
+    def bauen() -> TestClient:
+        return TestClient(app_bauen(zugangs_settings, kellerwolke_transport=httpx.MockTransport(antwort)))
+
+    with bauen() as erste:
+        einrichten(erste, zugangs_settings)
+    weg = True
+    with bauen() as c:
+        app = {"Authorization": "Bearer kw_app_buecher_probe"}
+        assert c.get("/api/v1/app").json()["besitzer"] is None
+        assert c.get("/api/v1/sandbox/sprachen", headers=app).status_code in (401, 503)
+        weg = False
+        assert c.get("/api/v1/sandbox/sprachen", headers=app).status_code == 200
+        assert c.get("/api/v1/app").json()["besitzer"] == "marcel"
+        assert c.get("/api/v1/sandbox/sprachen", headers={"Authorization": "Bearer kw_app_fremd"}).status_code == 401
+
+
 def test_fremdes_konto_wird_abgewiesen(client, zugangs_settings):
     einrichten(client, zugangs_settings)
     antwort = client.post("/api/v1/anmeldung", json={"kennung": "fremd", "passwort": KONTEN["fremd"]})
